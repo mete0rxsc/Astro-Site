@@ -23,21 +23,6 @@
 			--danger: #ba3434;
 			--shadow: 0 28px 90px rgba(45, 72, 60, 0.22);
 			--green-bg-image: url("https://img.xscnet.cn//i/2026/06/27/6a3f88841dc57.png");
-			--pink-bg-image: url("https://img.xscnet.cn//i/2026/06/28/6a40fd6561a59.png");
-		}
-
-		:root[data-palette="pink"] {
-			--bg: #fff1f6;
-			--bg-soft: rgba(255, 255, 255, 0.7);
-			--bg-strong: rgba(255, 251, 253, 0.92);
-			--text: #2b1c24;
-			--muted: #876779;
-			--line: rgba(119, 54, 85, 0.18);
-			--accent: #e86f9d;
-			--accent-strong: #bb3f74;
-			--accent-soft: rgba(232, 111, 157, 0.18);
-			--rose: #8f76d8;
-			--danger: #b83b55;
 		}
 
 		:root[data-theme="dark"] {
@@ -69,23 +54,12 @@
 			overflow: hidden;
 		}
 
-		:root[data-palette="pink"] body {
-			background:
-				linear-gradient(rgba(255, 241, 246, 0.74), rgba(255, 241, 246, 0.9)),
-				var(--pink-bg-image) center / cover fixed;
-		}
-
 		:root[data-theme="dark"] body {
 			background:
 				linear-gradient(rgba(10, 17, 14, 0.82), rgba(10, 17, 14, 0.92)),
 				var(--green-bg-image) center / cover fixed;
 		}
 
-		:root[data-theme="dark"][data-palette="pink"] body {
-			background:
-				linear-gradient(rgba(27, 17, 23, 0.8), rgba(27, 17, 23, 0.92)),
-				var(--pink-bg-image) center / cover fixed;
-		}
 
 		.safe-page {
 			position: relative;
@@ -449,10 +423,8 @@
 	</style>
 	<script>
 		const savedTheme = localStorage.getItem("theme");
-		const savedPalette = localStorage.getItem("palette");
 		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 		document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
-		document.documentElement.dataset.palette = savedPalette || "green";
 	</script>
 </head>
 <body>

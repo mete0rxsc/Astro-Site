@@ -1,0 +1,246 @@
+body .site-header .season-console { position: relative; }
+
+body .site-header .season-console-dial {
+	width: 19px;
+	height: 19px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.45;
+	stroke-linecap: round;
+}
+
+body .site-header .season-console-dialog {
+	--console-surface: #fdfdf9;
+	--console-raised: #f2f4ef;
+	--console-ink: #26312f;
+	--console-muted: #4d5b57;
+	--console-line: #d4d9d5;
+	--console-accent: #246547;
+	--console-accent-soft: #e6f0e9;
+	--console-focus: #176b4a;
+	position: fixed;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	padding: 24px;
+	border: 0;
+	background: transparent;
+	color: var(--console-ink);
+	overflow: hidden;
+}
+
+html[data-theme="dark"] body .site-header .season-console-dialog {
+	--console-surface: #161d27;
+	--console-raised: #242d38;
+	--console-ink: #f1f3ed;
+	--console-muted: #bbc4c2;
+	--console-line: #46515a;
+	--console-accent: #a6dbb7;
+	--console-accent-soft: #2a3d37;
+	--console-focus: #b7ecc8;
+}
+
+html[data-appearance="default"] body .site-header .season-console-dialog {
+	--console-surface: var(--season-console-surface);
+	--console-raised: var(--season-console-raised);
+	--console-ink: var(--season-console-ink);
+	--console-muted: var(--season-console-muted);
+	--console-line: var(--season-console-line);
+	--console-accent: var(--season-console-accent);
+	--console-accent-soft: var(--season-console-accent-soft);
+	--console-focus: var(--season-console-focus);
+}
+html[data-appearance="default"] body .site-header .season-console-panel {
+	background: var(--season-console-glass);
+	-webkit-backdrop-filter: blur(34px) saturate(1.34);
+	backdrop-filter: blur(34px) saturate(1.34);
+	border-color: color-mix(in srgb, var(--console-line) 72%, white 28%);
+	box-shadow: 0 22px 80px color-mix(in srgb, var(--season-ink) 24%, transparent), inset 0 1px color-mix(in srgb, white 40%, transparent);
+}
+
+html[data-appearance="simple"] body .site-header .season-console-dialog {
+	--console-surface: var(--paper-raised);
+	--console-raised: var(--paper-soft);
+	--console-ink: var(--paper-ink);
+	--console-muted: var(--paper-muted);
+	--console-line: var(--paper-rule);
+	--console-accent: var(--paper-ink);
+	--console-accent-soft: var(--paper-ribbon);
+	--console-focus: var(--paper-ink);
+}
+
+body .site-header .season-console-dialog:not([open]) { display: none; }
+body .site-header .season-console-loading { margin: auto; padding: 24px; color: var(--console-ink); }
+body .site-header .season-console-feedback { flex: 0 0 auto; min-height: 1.5em; margin: 0; padding: 8px 24px 0; color: var(--console-muted); font-size: 13px; }
+body .site-header .season-console-dialog::backdrop { background: rgb(10 15 20 / 42%); opacity: 0; transition: opacity 180ms ease; }
+body .site-header .season-console-dialog.is-open::backdrop { opacity: 1; }
+
+body .site-header .season-console-panel {
+	display: flex;
+	flex-direction: column;
+	width: min(920px, 100%);
+	height: min(680px, calc(100svh - 48px));
+	border: 1px solid var(--console-line);
+	border-radius: 30px;
+	background: color-mix(in srgb, var(--console-surface) 80%, transparent);
+	-webkit-backdrop-filter: blur(24px) saturate(1.18);
+	backdrop-filter: blur(24px) saturate(1.18);
+	box-shadow: 0 22px 80px rgb(0 0 0 / 22%);
+	overflow: hidden;
+	transform: translateY(8px);
+	opacity: 0;
+	transition: transform 180ms ease, opacity 180ms ease;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+	body .site-header .season-console-panel,
+	html[data-appearance="default"] body .site-header .season-console-panel {
+		background: var(--console-surface);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		box-shadow: 0 18px 54px rgb(0 0 0 / 24%);
+	}
+}
+
+body .site-header .season-console-dialog.is-open .season-console-panel { transform: none; opacity: 1; }
+body .site-header .season-console-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 16px; border-bottom: 1px solid var(--console-line); }
+body .site-header .season-console-kicker { margin: 0 0 2px; color: var(--console-muted); font-size: 12px; }
+body .site-header .season-console-heading h2 { margin: 0; font-family: var(--display-font); font-size: 25px; font-weight: 400; line-height: 1.2; }
+body .site-header .season-console-close { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; padding: 0; border: 1px solid var(--console-line); border-radius: 50%; color: var(--console-ink); background: var(--console-raised); font-size: 25px; line-height: 1; cursor: pointer; }
+
+body .site-header .season-console-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 0; flex: 1; }
+body .site-header .season-console-rail-shell { position: relative; display: flex; min-width: 0; min-height: 0; overflow: hidden; border-right: 1px solid var(--console-line); }
+body .site-header .season-console-rail { display: grid; flex: 1 1 auto; align-content: start; gap: 26px; height: 100%; min-width: 0; padding: 22px 16px 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -ms-overflow-style: none; }
+body .site-header .season-console-content-shell { display: flex; min-width: 0; min-height: 0; overflow: hidden; }
+body .site-header .season-console-content { flex: 1 1 auto; min-width: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -ms-overflow-style: none; }
+body .site-header :is(.season-console-rail, .season-console-content)::-webkit-scrollbar { display: none; }
+body .site-header .season-console-scrollbar { position: relative; flex: 0 0 10px; align-self: stretch; min-height: 0; margin: 10px 8px 10px 0; border-radius: 999px; background: color-mix(in srgb, var(--console-accent) 9%, var(--console-surface)); cursor: ns-resize; touch-action: none; user-select: none; }
+body .site-header .season-console-scrollbar[hidden] { display: none; }
+body .site-header .season-console-scrollbar > span { position: absolute; inset: 0 1px auto; min-height: 28px; border-radius: inherit; background: color-mix(in srgb, var(--console-accent) 78%, var(--console-line)); }
+body .site-header .season-console-scrollbar:is(:hover, :focus-visible) > span { background: var(--console-accent); }
+body .site-header .season-console-scrollbar[data-dragging="true"] { cursor: grabbing; }
+body .site-header .season-console-rail-group { display: grid; gap: 10px; }
+body .site-header .season-console-rail h3 { margin: 0 8px; color: var(--console-muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+body .site-header .season-console-seasons { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+body .site-header .season-console-seasons button { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; min-width: 0; min-height: 72px; padding: 8px 4px; border: 1px solid transparent; border-radius: 12px; color: var(--console-muted); background: transparent; cursor: pointer; transition: transform 150ms ease, color 150ms ease, border-color 150ms ease; }
+body .site-header .season-console-seasons button:is(:hover, :focus-visible, [aria-pressed="true"]) { border-color: transparent; color: var(--console-ink); background: transparent; }
+body .site-header .season-console-seasons button[aria-busy="true"] { color: var(--console-accent); }
+body .site-header .season-console-seasons button[aria-busy="true"] svg { animation: season-console-loading-pulse 900ms ease-in-out infinite alternate; }
+body .site-header .season-console-seasons svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+body .site-header .season-console-seasons span { font-size: 13px; }
+body .site-header .season-console-categories { position: relative; isolation: isolate; display: grid; gap: 3px; }
+body .site-header .season-console-categories button { position: relative; z-index: 1; min-height: 44px; padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; color: var(--console-muted); background: transparent; font: inherit; text-align: left; cursor: pointer; transition: transform 150ms ease, color 150ms ease, border-color 150ms ease; }
+body .site-header .season-console-categories button:is(:hover, :focus-visible, [aria-current="true"]) { border-color: transparent; color: var(--console-ink); background: transparent; }
+
+body .site-header .season-console-selection-indicator { position: absolute; z-index: 0; inset: 0 auto auto 0; border: 1px solid color-mix(in srgb, var(--console-accent) 38%, var(--console-line)); border-radius: 10px; background: var(--console-accent-soft); box-shadow: 0 4px 14px color-mix(in srgb, var(--console-accent) 16%, transparent); pointer-events: none; }
+body .site-header .season-console-selection-indicator[hidden] { display: none; }
+body .site-header .season-console-selection-indicator[data-ready="true"] { transition: transform 280ms cubic-bezier(.2, .8, .2, 1), width 180ms ease, height 180ms ease; }
+@keyframes season-console-loading-pulse { to { opacity: .38; } }
+
+body .site-header .season-console-section { padding: 26px 28px 30px; }
+body .site-header .season-console-section > header { display: grid; gap: 4px; margin-bottom: 18px; }
+body .site-header .season-console-section h3 { margin: 0; font-family: var(--display-font); font-size: 22px; font-weight: 400; }
+body .site-header .season-console-section p { margin: 0; color: var(--console-muted); font-size: 13px; }
+body .site-header .season-console-controls { display: grid; gap: 2px; }
+body .site-header .season-console-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px; padding: 10px 0; border-bottom: 1px solid var(--console-line); }
+body .site-header .season-console-row:last-child { border-bottom: 0; }
+body .site-header .season-console-row > div:first-child { display: grid; gap: 2px; min-width: 0; }
+body .site-header .season-console-row strong { font-size: 15px; }
+body .site-header .season-console-row span { color: var(--console-muted); font-size: 12px; }
+body .site-header .season-console-segmented { position: relative; isolation: isolate; display: inline-flex !important; flex: 0 0 auto; gap: 3px; padding: 3px; border: 1px solid var(--console-line); border-radius: 10px; }
+body .site-header .season-console-segmented button,
+body .site-header .season-console-action { min-height: 40px; padding: 7px 12px; border: 1px solid transparent; border-radius: 8px; color: var(--console-muted); background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
+body .site-header .season-console-segmented button { position: relative; z-index: 1; min-height: 40px; padding: 7px 12px; border: 1px solid transparent; border-radius: 8px; color: var(--console-muted); background: transparent; font: inherit; font-size: 13px; cursor: pointer; transition: transform 150ms ease, color 150ms ease, border-color 150ms ease; }
+body .site-header .season-console-segmented button:is(:hover, :focus-visible, [aria-pressed="true"]),
+body .site-header .season-console-action:is(:hover, :focus-visible) { border-color: var(--console-line); color: var(--console-ink); background: var(--console-accent-soft); }
+body .site-header .season-console-segmented button[aria-pressed="true"] { border-color: transparent; color: var(--console-ink); background: transparent; }
+body .site-header .season-console-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 5px 9px 5px 6px; border: 1px solid var(--console-line); border-radius: 999px; color: var(--console-muted); background: transparent; font: inherit; cursor: pointer; }
+body .site-header .season-console-switch > span { width: 30px; height: 18px; border: 1px solid currentColor; border-radius: 999px; position: relative; }
+body .site-header .season-console-switch > span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; transition: translate 160ms ease; }
+body .site-header .season-console-switch[aria-checked="true"] { color: var(--console-accent); }
+body .site-header .season-console-switch[aria-checked="true"] > span::after { translate: 12px 0; }
+body .site-header .season-console-switch b { font-size: 12px; font-weight: 600; }
+body .site-header .season-console-range { display: inline-flex; align-items: center; gap: 10px; flex: 0 1 260px; min-width: 160px; }
+body .site-header .season-console-range input { width: 100%; accent-color: var(--console-accent); }
+body .site-header .season-console-range output { min-width: 42px; color: var(--console-ink); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+body .site-header .season-console-row[data-disabled-by-appearance="true"] { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+	body .site-header .season-console-panel :is(.season-console-seasons button, .season-console-categories button, .season-console-segmented button, .season-console-action, .season-console-close, .season-console-switch) { transition: transform 150ms ease, box-shadow 150ms ease, color 150ms ease, border-color 150ms ease, background-color 150ms ease; }
+	body .site-header .season-console-panel :is(.season-console-seasons button, .season-console-categories button, .season-console-segmented button, .season-console-action, .season-console-close, .season-console-switch):hover { transform: scale(1.035); box-shadow: 0 5px 15px color-mix(in srgb, var(--console-accent) 18%, transparent); }
+}
+body .site-header .season-console-panel :is(.season-console-seasons button, .season-console-categories button, .season-console-segmented button, .season-console-action, .season-console-close, .season-console-switch):active { transform: scale(.96); }
+
+body .site-header :is(.season-console-dialog, .season-console-panel) :focus-visible { outline: 2px solid var(--console-focus); outline-offset: 3px; }
+html[data-appearance="simple"] body .site-header .season-console-season-group { display: none; }
+
+@media (max-width: 700px) {
+	body .site-header .season-console-dialog { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+	body .site-header .season-console-panel { width: 100%; max-height: 100svh; height: 100%; border-radius: 0; border-inline: 0; }
+	body .site-header .season-console-heading { padding: max(16px, env(safe-area-inset-top)) 18px 14px; }
+	body .site-header .season-console-feedback { padding-inline: 18px; }
+	body .site-header .season-console-layout { display: flex; flex-direction: column; }
+	body .site-header .season-console-rail-shell { flex: 0 0 auto; min-height: 0; max-height: min(38svh, 330px); border-right: 0; border-bottom: 1px solid var(--console-line); }
+	body .site-header .season-console-rail { display: grid; grid-template-columns: 1fr; gap: 12px; height: auto; max-height: min(38svh, 330px); padding: 12px 18px; }
+	body .site-header .season-console-rail-group { min-width: 0; }
+	body .site-header .season-console-rail h3 { margin-inline: 0; }
+	body .site-header .season-console-seasons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	body .site-header .season-console-seasons button { min-width: 0; min-height: 48px; grid-template-columns: 24px auto; justify-content: center; }
+	body .site-header .season-console-seasons svg { width: 22px; height: 22px; }
+	body .site-header .season-console-categories { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+	body .site-header .season-console-categories button { min-width: 0; min-height: 42px; padding-inline: 4px; text-align: center; }
+	body .site-header .season-console-content-shell { flex: 1 1 0; }
+	body .site-header .season-console-content { flex: 1; }
+	body .site-header .season-console-scrollbar { flex-basis: 9px; margin-right: 6px; }
+	body .site-header .season-console-section { padding: 22px 18px calc(28px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 360px) and (max-height: 520px) {
+	body .site-header .season-console-rail-shell { max-height: min(32svh, 164px); }
+	body .site-header .season-console-rail { grid-template-columns: minmax(0, 1fr) minmax(104px, .8fr); align-items: start; gap: 8px; max-height: min(32svh, 164px); padding: 6px 12px; }
+	body .site-header .season-console-rail-group { gap: 4px; }
+	body .site-header .season-console-rail h3 { margin-inline: 0; font-size: 11px; letter-spacing: 0; }
+	body .site-header .season-console-seasons { gap: 2px; }
+	body .site-header .season-console-seasons button { min-height: 34px; grid-template-columns: 18px auto; gap: 2px; padding: 3px 1px; }
+	body .site-header .season-console-seasons svg { width: 17px; height: 17px; }
+	body .site-header .season-console-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+	body .site-header .season-console-categories button { min-height: 30px; padding: 4px 5px; font-size: 12px; }
+	body .site-header .season-console-section { padding: 16px 12px calc(20px + env(safe-area-inset-bottom)); }
+	body .site-header .season-console-section > header { margin-bottom: 12px; }
+	body .site-header .season-console-row { gap: 6px; min-height: 52px; padding-block: 7px; }
+	body .site-header .season-console-row strong { font-size: 14px; }
+	body .site-header .season-console-row span { font-size: 11px; }
+}
+
+@media (max-width: 360px) {
+	body .site-header .season-console-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+	body .site-header .season-console-row > div:first-child { width: 100%; }
+	body .site-header .season-console-range { width: 100%; min-width: 0; flex: 0 1 auto; }
+	body .site-header .season-console-row[data-season-console-setting="snow"] { gap: 5px; min-height: 0; padding-block: 7px; }
+	body .site-header .season-console-row[data-season-console-setting="snow"] > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; white-space: nowrap; }
+	body .site-header .season-console-row[data-season-console-setting="snow"] > div:first-child strong { font-size: 13px; }
+	body .site-header .season-console-row[data-season-console-setting="snow"] > div:first-child span { font-size: 10px; }
+	body .site-header .season-console-range { gap: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body .site-header .season-console-dialog::backdrop,
+	body .site-header .season-console-panel,
+	body .site-header .season-console-switch > span::after,
+	body .site-header .season-console-selection-indicator,
+	body .site-header .season-console-panel :is(button, .season-console-selection-indicator) { transition: none; }
+	body .site-header .season-console-seasons button[aria-busy="true"] svg { animation: none; }
+	body .site-header .season-console-panel :is(button:active, button:hover) { transform: none; box-shadow: none; }
+}
+
+html[data-minimal-motion="enabled"] body .site-header .season-console-dialog::backdrop,
+html[data-minimal-motion="enabled"] body .site-header .season-console-panel,
+html[data-minimal-motion="enabled"] body .site-header .season-console-switch > span::after,
+html[data-minimal-motion="enabled"] body .site-header .season-console-selection-indicator,
+html[data-minimal-motion="enabled"] body .site-header .season-console-panel :is(button, .season-console-selection-indicator) { transition: none; }
+html[data-minimal-motion="enabled"] body .site-header .season-console-panel :is(button:active, button:hover) { transform: none; box-shadow: none; }
+html[data-minimal-motion="enabled"] body .site-header .season-console-seasons button[aria-busy="true"] svg { animation: none; }

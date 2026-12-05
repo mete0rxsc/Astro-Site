@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>连续圆角曲线示例</title>
+<style>
+	body { min-height: 100svh; display: grid; place-content: center; gap: 12px; margin: 0; background: #f4f5f7; color: #222; font: 16px/1.5 system-ui, sans-serif; }
+	.demo { width: 200px; height: 200px; background: #007AFF; }
+	.demo svg { display: block; width: 100%; height: 100%; }
+	code { max-width: 34rem; padding: 12px; white-space: pre-wrap; }
+</style>
+<body>
+	<div class="demo" role="img" aria-label="200×200 像素蓝色连续圆角示例">
+		<svg viewBox="0 0 200 200" aria-hidden="true">
+			<!-- Straight segments: top, right, bottom, and left edges. -->
+			<!-- Corner joins are G2: at each straight-to-curve join the first three controls are collinear (zero curvature). At the upper-right Bézier join, the shared tangent is (36,36), and second derivatives (24,72) and (-72,-24) give equal signed curvature 1728 / |(36,36)|^3. The other corners are mirrored. -->
+			<path fill="#007AFF" d="M40 0H160 C168 0 176 0 188 12 C200 24 200 32 200 40 V160 C200 168 200 176 188 188 C176 200 168 200 160 200 H40 C32 200 24 200 12 188 C0 176 0 168 0 160 V40 C0 32 0 24 12 12 C24 0 32 0 40 0Z"/>
+		</svg>
+	</div>
+	<code>200 × 200 px · #007AFF
+Line segments: M40 0H160; V160; H40; V40.
+Each corner is two cubic Bézier segments. The corner joins have continuous position and tangent. Straight joins have zero curvature; at the upper-right Bézier split, the shared tangent is (36,36), and both signed curvatures equal 1728 / |(36,36)|^3. The mirrored corners have the same result, so this path is G2-continuous.</code>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T09:07:03.824Z",
+  "generatedAt": "2026-12-05T17:16:09.786Z",
   "images": {
     "https://img.xscnet.cn//i/2026/06/28/6a40e72d6a01e.jpg": {
       "original": "https://img.xscnet.cn//i/2026/06/28/6a40e72d6a01e.jpg",
@@ -121,62 +121,6 @@
           "width": 480,
           "height": 854,
           "bytes": 57784
-        }
-      ]
-    },
-    "https://img.xscnet.cn//i/2026/06/27/6a3f88841dc57.png": {
-      "original": "https://img.xscnet.cn//i/2026/06/27/6a3f88841dc57.png",
-      "roles": [
-        "background"
-      ],
-      "width": 2732,
-      "height": 1534,
-      "variants": [
-        {
-          "src": "/_optimized/ae5bd480ba1e52ac-768w.webp",
-          "width": 768,
-          "height": 431,
-          "bytes": 58052
-        },
-        {
-          "src": "/_optimized/d296333035b20735-1440w.webp",
-          "width": 1440,
-          "height": 809,
-          "bytes": 132808
-        },
-        {
-          "src": "/_optimized/b00a314582410ca2-1920w.webp",
-          "width": 1920,
-          "height": 1078,
-          "bytes": 183584
-        }
-      ]
-    },
-    "https://img.xscnet.cn//i/2026/06/28/6a40fd6561a59.png": {
-      "original": "https://img.xscnet.cn//i/2026/06/28/6a40fd6561a59.png",
-      "roles": [
-        "background"
-      ],
-      "width": 2732,
-      "height": 1534,
-      "variants": [
-        {
-          "src": "/_optimized/9181e8d73f39fb1c-768w.webp",
-          "width": 768,
-          "height": 431,
-          "bytes": 27858
-        },
-        {
-          "src": "/_optimized/383a2f115e59e7e5-1440w.webp",
-          "width": 1440,
-          "height": 809,
-          "bytes": 69936
-        },
-        {
-          "src": "/_optimized/6fca89b3d4813209-1920w.webp",
-          "width": 1920,
-          "height": 1078,
-          "bytes": 101982
         }
       ]
     },

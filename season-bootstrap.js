@@ -1,5 +1,5 @@
 (() => {
- const { key, legacy, style, snow, seasonPreview } = document.currentScript.dataset;
+ const { key, legacy, style, snow } = document.currentScript.dataset;
 	const seasonCalendar = "stezpo.4rqgc.4tfdo.4mexc.4ksjo.4rqbc.4tfkc.4mez0.4ks6c.4rqoo.4tg10.4meqo.4ks6c.4rqn0.4tfno.4mego.4ksjo.4rqoo.4tfzc.4mek0.4ksbc.4rqd0.4tg9c.4meu0.4ks1c.4rq80.4tgco.4meqo.4krt0.4rqqc.4tgjc.4mez0.4krrc.4rqd0.4tfzc.4mffo.4krzo.4rpt0.4tg7o.4mffo.4kruo.4rpzo.4tgq0.4mfao";
 	const southernTimeZones = "^(?:Australia/[^/]+|Antarctica/[^/]+|Africa/(?:Johannesburg|Maputo|Harare|Lusaka|Windhoek|Gaborone|Mbabane|Maseru)|Pacific/(?:Auckland|Chatham|Fiji|Tongatapu|Apia|Pago_Pago|Guadalcanal|Noumea|Port_Moresby|Tahiti|Easter)|Indian/(?:Mauritius|Reunion|Mayotte|Kerguelen)|America/(?:Argentina/[^/]+|Santiago|Punta_Arenas|Montevideo|Asuncion|Sao_Paulo|Maceio|Bahia|Belem|Fortaleza|Recife|Araguaina|Campo_Grande|Cuiaba|Eirunepe|Manaus|Noronha|Porto_Velho|Rio_Branco|La_Paz|Lima|Cordoba|Jujuy|Catamarca|Mendoza|Rio_Gallegos|Salta|San_Juan|San_Luis|Tucuman|Ushuaia))$";
 	const root = document.documentElement;
@@ -51,10 +51,10 @@
 			return current;
 		};
 		const south = savedHemisphere === "south" || (savedHemisphere !== "north" && new RegExp(southernTimeZones).test(Intl.DateTimeFormat().resolvedOptions().timeZone));
-		let season = seasonPreview === "enabled" ? northSeason() : "winter";
-		if (seasonPreview === "enabled" && south) season = ({ spring: "autumn", summer: "winter", autumn: "spring", winter: "summer" })[season];
+		let season = northSeason();
+		if (south) season = ({ spring: "autumn", summer: "winter", autumn: "spring", winter: "summer" })[season];
 		const storedExpiry = savedSeasonUntil === null ? Number.NaN : Number(savedSeasonUntil);
-		if (seasonPreview === "enabled" && savedMode === "manual" && seasons.includes(savedSeason)) {
+		if (savedMode === "manual" && seasons.includes(savedSeason)) {
 			const expiry = Number.isFinite(storedExpiry) && storedExpiry > 0 ? storedExpiry : nextBoundary();
 			if (expiry > now) {
 				season = savedSeason;

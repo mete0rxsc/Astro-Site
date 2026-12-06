@@ -1,4 +1,4 @@
-import{n as e,r as t,t as n}from"./BaseLayout.astro_astro_type_script_index_1_lang.DFbnann7.js";var r=`<svg viewBox="0 0 82 78" aria-hidden="true">
+import{n as e,r as t,t as n}from"./BaseLayout.astro_astro_type_script_index_1_lang.nu3o7umL.js";var r=`<svg viewBox="0 0 82 78" aria-hidden="true">
 	<path class="winter-mail-strap" d="M41 0v22m-18 0 18-7 18 7"/>
 	<path class="winter-mail-case" d="M13 29q0-7 8-7h39q8 0 8 7v36q0 5-5 5H18q-5 0-5-5z"/>
 	<path class="winter-mail-lid" d="M9 35v-5q1-9 9-9h44q8 0 10 9v5z"/>

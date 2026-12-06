@@ -19,10 +19,10 @@ const runtimeNode = document.querySelector("#mete0r-runtime-config");
 			const endHour = Number(autoDark.endHour ?? 4);
 			const inAutoDarkHours = startHour > endHour ? hour >= startHour || hour < endHour : hour >= startHour && hour < endHour;
 			const autoNightDefault = autoDark.enabled !== false && !savedTheme && savedManualTheme !== "true";
-			const useAutomaticTheme = savedAutoNight === "on" || (savedAutoNight !== "off" && autoNightDefault);
+			const useAutomaticTheme = autoDark.enabled !== false && (savedAutoNight === "on" || (savedAutoNight !== "off" && autoNightDefault));
 			const shouldAutoDark = useAutomaticTheme && inAutoDarkHours;
 			document.documentElement.dataset.theme = useAutomaticTheme
-				? (shouldAutoDark || prefersDark ? "dark" : "light")
+				? (shouldAutoDark ? "dark" : "light")
 				: (savedTheme === "dark" ? "dark" : savedTheme === "light" ? "light" : prefersDark ? "dark" : "light");
 			if (shouldAutoDark) {
 				try { sessionStorage.setItem("mete0r:auto-dark-toast", "true"); } catch { /* Storage is optional. */ }

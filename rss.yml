@@ -3,8 +3,23 @@ description: Mete0r的虚拟小世界
 author: Mete0r
 site: https://www.xscnet.cn/
 home: https://xscnet.cn/
-updated: '2026-11-06T00:00:00.000Z'
+updated: '2026-12-06T00:00:00.000Z'
 items:
+  - title: 小站装修日记
+    headline: 小站装修日记
+    caption: 最近又开始猛猛蹬博客啦
+    link: https://www.xscnet.cn/posts/p4720261206/
+    cover: https://img.xscnet.cn//i/2026/12/06/6b14fcb85704a.png
+    date: '2026-12-06T00:00:00.000Z'
+    updated: '2026-12-06T00:00:00.000Z'
+    excerpt: >-
+      一转眼又是一个月没更新，借着这次博客V3版本升级、Astro同步更新的契机，聊聊近期的见闻：从ChatGPT发布四年感慨大模型飞速发展，到体验MuseAI搭建微信日程提醒的小工具，也顺带说起学校新校区搬迁带来的租房难题，同时记录了升级时踩中的Node版本坑，以及服务器SSH切换后量子加密、内核更新的安全实践，后续有空再整理服务器更新踩坑细节。
+    categories:
+      - 更新
+    tags:
+      - 博客
+      - 更新
+    readingTime: 4
   - title: 11月小结 | 正式步入大学生活
     headline: 11月小结 | 正式步入大学生活
     caption: 大学好苦，我要回家！

@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/season-console.DXa1BDfJ.js","_astro/loading-feedback.DglTo_bE.js"])))=>i.map(i=>d[i]);
-import{t as e}from"./preload-helper.C_TS3VOc.js";document.querySelector(`[data-season-console-trigger]`)?.addEventListener(`click`,async()=>{let{openSeasonConsole:t}=await e(async()=>{let{openSeasonConsole:e}=await import(`./season-console.DXa1BDfJ.js`);return{openSeasonConsole:e}},__vite__mapDeps([0,1]));await t()});
